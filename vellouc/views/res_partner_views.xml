@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_vellouc" model="ir.ui.view">
+        <field name="name">res.partner.form.vellouc</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="VelloUC" name="vellouc" invisible="not is_company">
+                    <group>
+                        <group string="Reseller">
+                            <field name="vuc_reseller_code" placeholder="e.g. nexusip"/>
+                            <div colspan="2" class="text-muted">
+                                Tag the company "VelloUC Reseller" to make it a VelloUC reseller.
+                                The code links it to its VelloUC tenants - don't change it once in use.
+                            </div>
+                        </group>
+                        <group string="Helpline (shown in the VelloUC app)">
+                            <field name="vuc_help_phone" widget="phone"/>
+                            <field name="vuc_help_email" widget="email"/>
+                            <field name="vuc_help_web" widget="url"/>
+                            <field name="vuc_help_hours" placeholder="e.g. Mon-Fri 8:30-17:30"/>
+                            <field name="vuc_help_note"/>
+                        </group>
+                    </group>
+                    <group string="Logo in the VelloUC app">
+                        <field name="vuc_app_logo" widget="image" options="{'size': [240, 120]}"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
